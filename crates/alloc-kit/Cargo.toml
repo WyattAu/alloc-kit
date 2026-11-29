@@ -1,0 +1,22 @@
+[package]
+name = "alloc-kit"
+description = "Allocation budgeting: counting global allocator, budget guards, *.budget files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true
+iai-callgrind.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.notes]
+layer = "L1"
+purpose = "roadmap M-5/M-6: memory and size budgets gate, not advise (ADR-0022)"

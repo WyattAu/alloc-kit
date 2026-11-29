@@ -163,10 +163,8 @@ pub fn parse_budget_file(contents: &str) -> Result<Vec<(String, Budget)>, String
             continue;
         }
         let mut parts = line.split_whitespace();
+        // `line` is trimmed above, so the first token always has content.
         let name = parts.next().unwrap_or_default().to_string();
-        if name.is_empty() {
-            return Err(format!("line {}: empty budget name", idx + 1));
-        }
         let mut b = Budget {
             max_allocs: usize::MAX,
             max_live_bytes: usize::MAX,

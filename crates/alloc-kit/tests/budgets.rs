@@ -8,7 +8,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 #![allow(clippy::indexing_slicing)]
 
-use alloc_kit::{parse_budget_file, Budget, Snapshot};
+use alloc_kit::{load_budget_file, parse_budget_file, Budget, Snapshot};
 
 const SAMPLE: &str = "
 # estate budget file: `name max_allocs=<n> max_live_bytes=<n>` per line
@@ -88,4 +88,37 @@ fn uncapped_is_usize_max() {
     .expect("usize::MAX values parse");
     let (_, b) = &budgets[0];
     assert_eq!(b.max_allocs, usize::MAX);
+}
+
+/// The file-loading path (the crate's actual usage pattern): a readable
+/// file parses, a missing file names the path, and a parse error inside a
+/// readable file propagates with its line number.
+#[test]
+fn load_budget_file_reads_names_and_propagates() {
+    let dir = std::env::temp_dir().join("alloc-kit-load-budget-test");
+    std::fs::create_dir_all(&dir).expect("tempdir");
+
+    let path = dir.join("hot.budget");
+    std::fs::write(
+        &path,
+        "# comment line\niter max_allocs=0 max_live_bytes=64\n",
+    )
+    .expect("write budget file");
+    let budgets = load_budget_file(&path).expect("parses");
+    assert_eq!(budgets.len(), 1);
+    assert_eq!(budgets[0].0, "iter");
+    assert_eq!(budgets[0].1.max_allocs, 0);
+    assert_eq!(budgets[0].1.max_live_bytes, 64);
+
+    let missing = dir.join("absent.budget");
+    let err = load_budget_file(&missing).expect_err("missing file is an error");
+    assert!(err.contains("absent.budget"), "error names the path: {err}");
+
+    let bad = dir.join("bad.budget");
+    std::fs::write(&bad, "iter max_allocs=nope\n").expect("write bad file");
+    let err = load_budget_file(&bad).expect_err("malformed line is an error");
+    assert!(err.contains("line 1"), "error names the line: {err}");
+    assert!(err.contains("not a number"), "error names the key: {err}");
+
+    std::fs::remove_dir_all(&dir).ok();
 }

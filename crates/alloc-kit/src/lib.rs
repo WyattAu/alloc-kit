@@ -85,6 +85,12 @@ pub fn reset() {
     LIVE_BYTES.store(0, Ordering::Relaxed);
 }
 
+/// Kani model-checking harnesses (A3 tier): exhaustive coverage of
+/// the accounting, budget, and parser contracts; results in
+/// REQUIREMENTS.md.
+#[cfg(kani)]
+mod verify;
+
 /// Read the counters without stopping the world.
 #[must_use]
 pub fn snapshot() -> Snapshot {

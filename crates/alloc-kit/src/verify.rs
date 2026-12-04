@@ -42,7 +42,7 @@
 //! has a symbolic length and unrolls unboundedly without it).
 #![allow(dead_code)]
 
-use crate::{Budget, Snapshot, Tracking, reset, snapshot};
+use crate::{reset, snapshot, Budget, Snapshot, Tracking};
 use core::ptr::null_mut;
 use std::alloc::{GlobalAlloc, Layout};
 
@@ -150,4 +150,3 @@ fn budget_enforcement_is_exact_full_domain() {
         "usize::MAX caps are the documented uncapped form"
     );
 }
-

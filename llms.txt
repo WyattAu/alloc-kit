@@ -1,0 +1,14 @@
+# alloc-kit
+
+> Allocation budgeting: counting global allocator, budget guards, *.budget files. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [alloc-kit](https://docs.rs/alloc-kit): v0.1.0, Allocation budgeting: counting global allocator, budget guards, *.budget files
+
+## Docs
+
+- [alloc-kit site](https://alloc-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/alloc-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)

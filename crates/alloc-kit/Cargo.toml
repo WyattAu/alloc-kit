@@ -11,6 +11,11 @@ repository.workspace = true
 [dependencies]
 
 [dev-dependencies]
+
+# proptest (rusty-fork -> wait-timeout) and iai-callgrind (valgrind
+# subprocesses) do not compile for wasm (io-lanes 2026-12-13): both are
+# native-only test dependencies; the plain tests still run under wasmtime.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 proptest.workspace = true
 iai-callgrind.workspace = true
 

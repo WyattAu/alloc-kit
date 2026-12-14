@@ -17,6 +17,9 @@ ring-new      max_allocs=1 max_live_bytes=8192
 uncapped      max_allocs=18446744073709551615 max_live_bytes=18446744073709551615
 ";
 
+// Native-only: the sample's uncapped form is a 64-bit usize::MAX literal,
+// which does not fit wasm32's 32-bit usize (io-lanes 2026-12-13).
+#[cfg(not(target_family = "wasm"))]
 #[test]
 fn budget_file_parses_and_skips_comments() {
     let budgets = parse_budget_file(SAMPLE).expect("sample must parse");
@@ -80,6 +83,9 @@ fn malformed_lines_fail_loudly() {
     assert!(parse_budget_file("=1").is_err(), "empty name");
 }
 
+// Native-only: the uncapped form is spelled usize::MAX, a 64-bit literal
+// that does not fit wasm32's 32-bit usize (io-lanes 2026-12-13).
+#[cfg(not(target_family = "wasm"))]
 #[test]
 fn uncapped_is_usize_max() {
     let budgets = parse_budget_file(
@@ -93,6 +99,9 @@ fn uncapped_is_usize_max() {
 /// The file-loading path (the crate's actual usage pattern): a readable
 /// file parses, a missing file names the path, and a parse error inside a
 /// readable file propagates with its line number.
+// Native-only: the plain wasmtime WASI runner preopens no directory, so
+// std::env::temp_dir() is not writable (io-lanes 2026-12-13).
+#[cfg(not(target_family = "wasm"))]
 #[test]
 fn load_budget_file_reads_names_and_propagates() {
     let dir = std::env::temp_dir().join("alloc-kit-load-budget-test");

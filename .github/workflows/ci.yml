@@ -20,10 +20,12 @@ concurrency:
 
 jobs:
   quality:
-    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@13ddb6cfd04b
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@628ce76f2602f95fe2433261cb820874b355c2ab
     with:
       tier: a
       all-features: true
+      wasm-targets: true
+      wasm-test: true
       miri: true
       iai: true
       machete: true

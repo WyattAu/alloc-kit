@@ -11,10 +11,10 @@ Status: seed phase (roadmap Part 3, added 2026-11-29). License: Apache-2.0.
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>0.1.0</td><td></td></tr>
-<tr><td>downloads</td><td>624</td><td></td></tr>
+<tr><td>downloads</td><td>635</td><td></td></tr>
 <tr><td>crate_count</td><td>1</td><td></td></tr>
-<tr><td>ci.pass_rate.30d</td><td>44.0 %</td><td></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>25</td><td></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>42.3 %</td><td></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>26</td><td></td></tr>
 <tr><td>security.advisories.open</td><td>0</td><td></td></tr>
 </table>
 </td>
@@ -34,7 +34,7 @@ Status: seed phase (roadmap Part 3, added 2026-11-29). License: Apache-2.0.
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| alloc-kit | 0.1.0 | 624 | 0 | 0 | n/a | 0 | false | false |
+| alloc-kit | 0.1.0 | 635 | 0 | 0 | n/a | 0 | false | false |
 </details>
 
 <details>
@@ -43,6 +43,6 @@ Status: seed phase (roadmap Part 3, added 2026-11-29). License: Apache-2.0.
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| alloc-kit | 0.1.0 | 624 | 0 | 0 | n/a | 0 | false | false |
+| alloc-kit | 0.1.0 | 635 | 0 | 0 | n/a | 0 | false | false |
 </details>
 <!-- estate-metrics managed: end -->

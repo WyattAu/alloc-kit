@@ -1,13 +1,13 @@
 {
   "data": {
-    "collected_at": "2026-12-26T13:03:26Z",
-    "commit": "efb2553",
+    "collected_at": "2026-12-26T20:11:36Z",
+    "commit": "ab116ea",
     "families": {
       "cargo": {
         "data": {
           "crate": "alloc-kit",
-          "downloads": 624,
-          "downloads_recent": 624,
+          "downloads": 635,
+          "downloads_recent": 635,
           "source": "https://crates.io/crates/alloc-kit",
           "status": "ok",
           "version_local": "0.1.0",
@@ -16,18 +16,18 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-26T13:03:22Z",
+        "updated_at": "2026-12-26T20:11:32Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-22T14:33:07Z",
+            "at": "2026-12-26T13:04:45Z",
             "workflow": "CI"
           },
-          "pass_rate": 0.44,
+          "pass_rate": 0.423,
           "repo": "WyattAu/alloc-kit",
-          "runs_completed": 25,
+          "runs_completed": 26,
           "runs_success": 11,
           "source": "https://github.com/WyattAu/alloc-kit/actions",
           "status": "ok",
@@ -35,7 +35,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-26T13:03:23Z",
+        "updated_at": "2026-12-26T20:11:33Z",
         "ver": 1
       },
       "code": {
@@ -52,7 +52,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "competitors": {
@@ -61,7 +61,7 @@
             {
               "crate": "alloc-kit",
               "direct_deps": 0,
-              "downloads": 624,
+              "downloads": 635,
               "github": "WyattAu/alloc-kit",
               "license": null,
               "msrv": "n/a",
@@ -78,7 +78,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "docs": {
@@ -92,21 +92,21 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 19,
+          "commits_90d": 20,
           "contributors": 1,
-          "last_commit_age_days": 3,
+          "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
           "status": "ok",
           "tags": 0
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "graph": {
@@ -125,7 +125,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "platform": {
@@ -144,7 +144,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "security": {
@@ -156,7 +156,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       },
       "size": {
@@ -166,7 +166,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-26T13:03:25Z",
+        "updated_at": "2026-12-26T20:11:35Z",
         "ver": 1
       }
     },
@@ -184,7 +184,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/alloc-kit",
         "unit": "count",
-        "value": 624
+        "value": 635
       },
       {
         "label": "measured",
@@ -198,14 +198,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/alloc-kit/actions",
         "unit": "ratio",
-        "value": 0.44
+        "value": 0.423
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/alloc-kit/actions",
         "unit": "count",
-        "value": 25
+        "value": 26
       },
       {
         "label": "measured",
@@ -220,6 +220,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-26T13:03:26Z",
+  "updated_at": "2026-12-26T20:11:36Z",
   "ver": 1
 }
